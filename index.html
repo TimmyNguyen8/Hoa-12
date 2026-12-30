@@ -89,6 +89,75 @@
     }
     .search-flash { animation: searchPulse 1.6s ease-out; }
 
+    /* Stacked fraction & chemical reaction arrow typography (offline-safe) */
+    .frac {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      vertical-align: middle;
+      margin: 0 0.2em;
+      line-height: 1.15;
+      font-size: 0.9em;
+      text-align: center;
+    }
+    .frac .num {
+      display: block;
+      padding: 0 0.3em 0.14em;
+      border-bottom: 1.5px solid currentColor;
+      white-space: nowrap;
+    }
+    .frac .den {
+      display: block;
+      padding: 0.14em 0.3em 0;
+      white-space: nowrap;
+    }
+    .rxn-arrow {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      vertical-align: middle;
+      margin: 0 0.45em;
+      line-height: 1;
+      min-width: 2.8em;
+    }
+    .rxn-arrow .cond {
+      font-size: 0.72em;
+      font-weight: 600;
+      margin-bottom: 3px;
+      white-space: nowrap;
+    }
+    .rxn-arrow .shaft {
+      position: relative;
+      display: block;
+      width: 100%;
+      height: 1.6px;
+      background: currentColor;
+    }
+    .rxn-arrow .shaft::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 50%;
+      transform: translateY(-50%) rotate(45deg);
+      width: 6px;
+      height: 6px;
+      border-top: 1.6px solid currentColor;
+      border-right: 1.6px solid currentColor;
+    }
+    .eq-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.3rem 0.38rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: 0.85rem;
+      font-size: 0.9rem;
+      line-height: 1.65;
+      overflow-x: auto;
+    }
+
     /* Clean print layout */
     @media print {
       .no-print { display: none !important; }
@@ -556,6 +625,9 @@
 
       <!-- 5 Chapters Accordion Cards -->
       <div id="theory-chapters-box" class="space-y-4"></div>
+
+      <!-- 3 Core Essay Exercise Types with Step-by-Step Worked Examples -->
+      <div id="theory-examples-box" class="scroll-mt-24 space-y-4"></div>
 
       <!-- Interactive Mini Calculators -->
       <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -1122,6 +1194,11 @@
       { id: 'ch3', title: 'Chương 3: Hợp chất chứa Nitrogen (Amine, Amino acid, Peptide, Protein)', snippet: 'CnH2n+3N, aniline, quỳ tím Gly/Ala/Val/Glu/Lys, ion lưỡng cực, điện di, Biuret, xanthoproteic HNO3.' },
       { id: 'ch4', title: 'Chương 4: Polymer & Vật liệu Polymer', snippet: 'Trùng hợp, trùng ngưng, PE, PP, PVC, PS, PMMA plexiglas, Teflon, tơ visco, nilon-6,6, capron, cao su buna.' },
       { id: 'ch5', title: 'Chương 5: Pin điện hóa & Điện phân', snippet: 'Pin Galvani Zn-Cu, cầu muối KCl, E°pin, quy tắc alpha, điện phân nóng chảy Li K Ba Ca Na Mg Al, cryolite, CuSO4, mạ điện, Faraday.' },
+      { id: 'dang-1', title: 'Dạng 1 (Bài 1): Xác định CTPT ester từ phản ứng cháy', snippet: 'nCO2 = nH2O, CnH2nO2, 3n/2 O2, C3H6O2, ethyl formate, methyl acetate, đồng phân ester.' },
+      { id: 'dang-2', title: 'Dạng 2 (Bài 4): Xác định ester từ M, viết CTCT & gọi tên', snippet: 'M = 14n + 32, n = (M - 32)/14, M = 74, C2H4O2, C3H6O2, C4H8O2, 2^(n-2), ethyl formate, methyl propionate.' },
+      { id: 'bang-goc-r-ester', title: 'Bảng gốc R (M=1,15,29,43...) & Tên Acid / Alcohol của Ester', snippet: 'R=1 H, R=15 CH3, R=29 C2H5, R=43 C3H7, formic acetic propionic butyric acrylic methacrylic benzoic, methyl ethyl propyl isopropyl isoamyl vinyl allyl phenyl benzyl glycerol.' },
+      { id: 'dang-3', title: 'Dạng 3 (Bài 3): Amine no đơn hở từ %m + phản ứng HCl', snippet: 'CnH2n+3N, 14n + 17, %mC = 61,02%, C3H9N, C3H7NH3Cl, 9,55 g, bảo toàn khối lượng, SOLVE.' },
+      { id: 'bang-ten-amine', title: 'Bảng danh pháp Amine: Gốc – chức, Thay thế & Tên thường', snippet: 'methylamine methanamine, ethylamine ethanamine, dimethylamine, propylamine, isopropylamine, trimethylamine, butylamine, phenylamine benzenamine aniline, hexamethylenediamine.' },
       { id: 'epot-table', title: 'Bảng Thế điện cực chuẩn (E°, 25°C, 1M)', snippet: 'Li+ K+ Ba2+ Ca2+ Na+ Mg2+ Al3+ Zn2+ Cr3+ Fe2+ Cd2+ Co2+ Ni2+ Sn2+ Pb2+ H+ Cu2+ Ag+ Cl2 Au3+.' },
       { id: 'casio-guide', title: 'Sổ tay bấm máy Casio fx-580VN X (7 dạng)', snippet: 'Hệ số trùng hợp, lên men tinh bột H%, %N lysine, SOLVE amine %H, Faraday I t, E°pin số âm, thủy phân ester.' }
     ];
@@ -2013,6 +2090,683 @@
         </div>`).join('');
       document.getElementById('casio-pocket-list').innerHTML = casioHtml;
       document.getElementById('casio-modal-body').innerHTML = casioHtml;
+
+      // Render 3 worked essay exercise types in Part 4
+      renderThreeWorkedTypes();
+    }
+
+    function renderThreeWorkedTypes() {
+      const box = document.getElementById('theory-examples-box');
+      if (!box) return;
+
+      // Helpers to render stacked fractions and reaction arrows with conditions
+      const frac = (num, den) => `<span class="frac"><span class="num">${num}</span><span class="den">${den}</span></span>`;
+      const rxnArrow = (cond = '') => `<span class="rxn-arrow">${cond ? `<span class="cond">${cond}</span>` : ''}<span class="shaft"></span></span>`;
+
+      box.innerHTML = `
+        <!-- Banner & Quick Jump Chips -->
+        <div class="rounded-2xl bg-gradient-to-br from-teal-50 via-white to-purple-50 dark:from-teal-950/35 dark:via-slate-900 dark:to-purple-950/30 border border-teal-200/80 dark:border-teal-800/70 p-4 sm:p-5 shadow-sm space-y-3.5">
+          <div class="space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-teal-600 text-white text-[11px] font-bold tracking-wide">✍️ CHUYÊN ĐỀ TỰ LUẬN TRỌNG TÂM (TỪ VỞ GHI)</div>
+            <h3 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white leading-snug">3 dạng bài tập cốt lõi &amp; ví dụ giải mẫu chuẩn chỉnh</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed max-w-4xl chem">
+              Trình bày đầy đủ từng bước với phân số chuẩn, mũi tên phản ứng đúng quy cách và mẹo bấm Casio fx-580VN X (hệ số ${frac('3n', '2')}O<sub>2</sub> ở Dạng 1 giữ nguyên theo cách dạy của thầy).
+            </p>
+          </div>
+          <div class="pt-3 border-t border-teal-200/60 dark:border-slate-800 flex flex-wrap items-center gap-2 no-print">
+            <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400 mr-0.5">Nhảy nhanh:</span>
+            <button onclick="document.getElementById('dang-1').scrollIntoView({behavior:'smooth',block:'start'})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-teal-100 text-teal-800 dark:bg-teal-900/50 dark:text-teal-300 border border-teal-200/70 dark:border-teal-800/60 hover:opacity-85 transition whitespace-nowrap">Dạng 1 · Đốt ester</button>
+            <button onclick="document.getElementById('dang-2').scrollIntoView({behavior:'smooth',block:'start'})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-sky-100 text-sky-800 dark:bg-sky-900/50 dark:text-sky-300 border border-sky-200/70 dark:border-sky-800/60 hover:opacity-85 transition whitespace-nowrap">Dạng 2 · Tìm M ester</button>
+            <button onclick="document.getElementById('bang-goc-r-ester').scrollIntoView({behavior:'smooth',block:'start'})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-indigo-100 text-indigo-800 dark:bg-indigo-900/50 dark:text-indigo-300 border border-indigo-200/70 dark:border-indigo-800/60 hover:opacity-85 transition whitespace-nowrap">Bảng R · Acid/Alcohol</button>
+            <button onclick="document.getElementById('dang-3').scrollIntoView({behavior:'smooth',block:'start'})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/50 dark:text-purple-300 border border-purple-200/70 dark:border-purple-800/60 hover:opacity-85 transition whitespace-nowrap">Dạng 3 · Amine %m</button>
+            <button onclick="document.getElementById('bang-ten-amine').scrollIntoView({behavior:'smooth',block:'start'})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-fuchsia-100 text-fuchsia-800 dark:bg-fuchsia-900/50 dark:text-fuchsia-300 border border-fuchsia-200/70 dark:border-fuchsia-800/60 hover:opacity-85 transition whitespace-nowrap">Bảng tên Amine</button>
+            <button onclick="document.getElementById('tu-luyen-3-dang').scrollIntoView({behavior:'smooth',block:'start'})" class="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-100 text-amber-800 dark:bg-amber-900/50 dark:text-amber-300 border border-amber-200/70 dark:border-amber-800/60 hover:opacity-85 transition whitespace-nowrap">Tự luyện (3 bài)</button>
+          </div>
+        </div>
+
+        <!-- ==================== DẠNG 1 (BÀI 1) ==================== -->
+        <article id="dang-1" class="scroll-mt-24 print-break rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 sm:px-5 py-3 bg-gradient-to-r from-teal-600 to-emerald-600 text-white">
+            <div class="text-[11px] font-mono opacity-90">DẠNG 1 · VÍ DỤ BÀI 1 TRONG VỞ</div>
+            <div class="font-extrabold text-sm sm:text-base">Xác định CTPT ester dựa vào phản ứng đốt cháy</div>
+          </div>
+          <div class="p-4 sm:p-5 space-y-4 text-xs sm:text-sm chem">
+            <!-- Kiến thức gốc & Quy trình -->
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3.5">
+              <div class="p-3.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/30 border border-teal-200/80 dark:border-teal-800/70 space-y-2">
+                <h4 class="font-bold text-teal-800 dark:text-teal-300">1. Kiến thức gốc cần nhớ</h4>
+                <ul class="list-disc list-inside space-y-1 text-slate-700 dark:text-slate-300">
+                  <li><strong>Dấu hiệu nhận biết:</strong> Đốt cháy ester thu được <em>n</em><sub>CO<sub>2</sub></sub> = <em>n</em><sub>H<sub>2</sub>O</sub> (hoặc <em>V</em><sub>CO<sub>2</sub></sub> = <em>V</em><sub>H<sub>2</sub>O</sub> ở cùng điều kiện) ⇒ đó là <strong>ester no, đơn chức, mạch hở</strong>.</li>
+                  <li><strong>Công thức tổng quát:</strong> C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub> với điều kiện <strong><em>n</em> ≥ 2</strong> (vì ester nhỏ nhất là HCOOCH<sub>3</sub>).</li>
+                </ul>
+                <div class="eq-box bg-white dark:bg-slate-900 border border-teal-200/80 dark:border-teal-800/70 font-semibold text-slate-900 dark:text-white">
+                  <span>C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub></span>
+                  <span>+</span>
+                  <span>${frac('3<em>n</em>', '2')}O<sub>2</sub></span>
+                  ${rxnArrow('<em>t</em>°')}
+                  <span><em>n</em>CO<sub>2</sub></span>
+                  <span>+</span>
+                  <span><em>n</em>H<sub>2</sub>O</span>
+                </div>
+              </div>
+              <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2">
+                <h4 class="font-bold text-slate-800 dark:text-slate-100">2. Quy trình 3 bước giải tự luận</h4>
+                <ol class="list-decimal list-inside space-y-1.5 text-slate-700 dark:text-slate-300">
+                  <li>So sánh <em>n</em><sub>CO<sub>2</sub></sub> và <em>n</em><sub>H<sub>2</sub>O</sub>. Nếu bằng nhau ⇒ kết luận ester no, đơn chức, mạch hở có dạng C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub> (<em>n</em> ≥ 2).</li>
+                  <li>Viết phương trình đốt cháy và tính số nguyên tử C:
+                    <div class="mt-1 pl-4 font-semibold text-slate-900 dark:text-white"><em>n</em> = ${frac('<em>n</em><sub>CO<sub>2</sub></sub>', '<em>n</em><sub>ester</sub>')}</div>
+                  </li>
+                  <li>Thay <em>n</em> vào C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub> để kết luận CTPT (và viết CTCT, gọi tên nếu đề hỏi câu b).</li>
+                </ol>
+              </div>
+            </div>
+
+            <!-- Ví dụ giải mẫu Bài 1 -->
+            <div class="rounded-xl border-2 border-teal-200 dark:border-teal-800/70 overflow-hidden">
+              <div class="px-3.5 py-2.5 bg-teal-50 dark:bg-teal-950/50 border-b border-teal-200 dark:border-teal-800/70">
+                <span class="font-extrabold text-teal-800 dark:text-teal-300">Ví dụ minh họa (Bài 1):</span>
+                <span class="text-slate-800 dark:text-slate-100"> Đốt cháy hoàn toàn 0,1 mol một ester thu được 0,3 mol CO<sub>2</sub> và 0,3 mol H<sub>2</sub>O.</span>
+                <div class="pl-1 mt-0.5 text-slate-700 dark:text-slate-300">
+                  <strong>a)</strong> Xác định công thức phân tử (CTPT) của ester. &nbsp;·&nbsp;
+                  <strong>b)</strong> Viết công thức cấu tạo (CTCT) và gọi tên các đồng phân ester đó.
+                </div>
+              </div>
+              <div class="p-3.5 sm:p-4 space-y-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-slate-900 dark:text-white underline underline-offset-4 decoration-teal-500">Lời giải chi tiết</div>
+
+                <div class="space-y-2">
+                  <div><strong>a) Xác định CTPT:</strong></div>
+                  <p class="pl-3">Theo đề bài, ta có: <em>n</em><sub>CO<sub>2</sub></sub> = 0,3 mol và <em>n</em><sub>H<sub>2</sub>O</sub> = 0,3 mol.</p>
+                  <p class="pl-3">Vì <em>n</em><sub>CO<sub>2</sub></sub> = <em>n</em><sub>H<sub>2</sub>O</sub> nên ester đã cho là <strong>ester no, đơn chức, mạch hở</strong>, có công thức tổng quát: <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub></strong> (<em>n</em> ≥ 2).</p>
+                  <div class="eq-box bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-semibold text-slate-900 dark:text-white">
+                    <span>C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub></span>
+                    <span>+</span>
+                    <span>${frac('3<em>n</em>', '2')}O<sub>2</sub></span>
+                    ${rxnArrow('<em>t</em>°')}
+                    <span><em>n</em>CO<sub>2</sub></span>
+                    <span>+</span>
+                    <span><em>n</em>H<sub>2</sub>O</span>
+                  </div>
+                  <div class="overflow-x-auto pl-0 sm:pl-3">
+                    <table class="text-xs sm:text-sm border-collapse min-w-[280px]">
+                      <tbody>
+                        <tr class="text-slate-500 dark:text-slate-400">
+                          <td class="pr-4 py-1 font-semibold">Theo PT:</td>
+                          <td class="px-3 py-1 border-b border-slate-200 dark:border-slate-700 text-center">1 mol</td>
+                          <td class="px-3 py-1 border-b border-slate-200 dark:border-slate-700 text-center"><em>n</em> mol</td>
+                        </tr>
+                        <tr class="font-semibold text-slate-900 dark:text-white">
+                          <td class="pr-4 py-1">Đề bài:</td>
+                          <td class="px-3 py-1 text-center">0,1 mol</td>
+                          <td class="px-3 py-1 text-center">0,3 mol</td>
+                        </tr>
+                      </tbody>
+                    </table>
+                  </div>
+                  <div class="eq-box bg-teal-50/70 dark:bg-teal-950/35 border border-teal-200/80 dark:border-teal-800/70 font-semibold text-slate-900 dark:text-white">
+                    <span>Từ tỉ lệ phương trình ⇒</span>
+                    <span><em>n</em> = ${frac('0,3 × 1', '0,1')} = ${frac('0,3', '0,1')} = <strong class="text-teal-700 dark:text-teal-300 text-base">3</strong></span>
+                  </div>
+                  <p class="pl-3">⇒ Vậy CTPT của ester là <strong class="text-teal-700 dark:text-teal-300">C<sub>3</sub>H<sub>6</sub>O<sub>2</sub></strong>.</p>
+                </div>
+
+                <div class="space-y-1.5 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div><strong>b) Công thức cấu tạo và tên gọi đồng phân (2<sup>3−2</sup> = 2 đồng phân):</strong></div>
+                  <ul class="list-disc list-inside pl-3 space-y-1">
+                    <li>HCOO–CH<sub>2</sub>–CH<sub>3</sub>: <strong>ethyl formate</strong></li>
+                    <li>CH<sub>3</sub>COO–CH<sub>3</sub>: <strong>methyl acetate</strong></li>
+                  </ul>
+                </div>
+
+                <div class="p-3 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 text-xs">
+                  <strong class="text-amber-800 dark:text-amber-300">💡 Biến thể hay gặp (như Câu 6 đề cương):</strong>
+                  Nếu đề không cho sẵn <em>n</em><sub>ester</sub> mà cho <strong><em>m</em><sub>ester</sub></strong>, ta dùng bảo toàn khối lượng tìm O trong ester:
+                  <div class="mt-1.5 flex flex-wrap items-center gap-1.5 font-semibold text-slate-900 dark:text-white">
+                    <span><em>m</em><sub>O</sub> = <em>m</em><sub>ester</sub> − 12·<em>n</em><sub>CO<sub>2</sub></sub> − 2·<em>n</em><sub>H<sub>2</sub>O</sub></span>
+                    <span>⇒</span>
+                    <span><em>n</em><sub>ester</sub> = ${frac('<em>n</em><sub>O</sub>', '2')} = ${frac('<em>m</em><sub>O</sub>', '32')}</span>
+                    <span>⇒</span>
+                    <span><em>n</em> = ${frac('<em>n</em><sub>CO<sub>2</sub></sub>', '<em>n</em><sub>ester</sub>')}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== BẢNG TRA NHANH GỐC R, ACID & ALCOHOL CỦA ESTER ==================== -->
+        <article id="bang-goc-r-ester" class="scroll-mt-24 print-break rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 sm:px-5 py-3 bg-gradient-to-r from-indigo-600 to-sky-600 text-white">
+            <div class="text-[11px] font-mono opacity-90">BỔ SUNG CHO DẠNG 1 &amp; DẠNG 2 · ESTER R–COO–R’</div>
+            <div class="font-extrabold text-sm sm:text-base">Bảng tra nhanh giá trị gốc R &amp; Tên gọi Acid, Alcohol cấu tạo nên Ester</div>
+          </div>
+          <div class="p-4 sm:p-5 space-y-4 text-xs sm:text-sm chem">
+            <!-- Khối tra nhanh giá trị R (M gốc hydrocarbon) -->
+            <div class="space-y-2.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">1. Tra nhanh khối lượng gốc R thường gặp (để giải bài muối / alcohol)</div>
+              <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-2 text-center">
+                <div class="p-2.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+                  <div class="font-mono font-extrabold text-sky-700 dark:text-sky-300 text-sm">R = 1</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">H–</div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">hydrogen</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border-2 border-teal-400/70 dark:border-teal-700">
+                  <div class="font-mono font-extrabold text-teal-700 dark:text-teal-300 text-sm">R = 15</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">–CH<sub>3</sub></div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">methyl (12+3)</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-teal-50 dark:bg-teal-950/40 border-2 border-teal-400/70 dark:border-teal-700">
+                  <div class="font-mono font-extrabold text-teal-700 dark:text-teal-300 text-sm">R = 29</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">–C<sub>2</sub>H<sub>5</sub></div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">ethyl (24+5)</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-extrabold text-slate-700 dark:text-slate-200 text-sm">R = 43</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">–C<sub>3</sub>H<sub>7</sub></div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">propyl / iso</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-extrabold text-slate-700 dark:text-slate-200 text-sm">R = 27</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">–CH=CH<sub>2</sub></div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">vinyl (24+3)</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700">
+                  <div class="font-mono font-extrabold text-slate-700 dark:text-slate-200 text-sm">R = 77</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">–C<sub>6</sub>H<sub>5</sub></div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">phenyl (72+5)</div>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700 col-span-2 sm:col-span-1">
+                  <div class="font-mono font-extrabold text-slate-700 dark:text-slate-200 text-sm">R’ = 91</div>
+                  <div class="font-bold text-slate-900 dark:text-white mt-0.5">–CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub></div>
+                  <div class="text-[10.5px] text-slate-500 dark:text-slate-400">benzyl (84+7)</div>
+                </div>
+              </div>
+              <div class="p-3 rounded-xl bg-amber-50/85 dark:bg-amber-950/30 border border-amber-300/80 dark:border-amber-800/70 text-xs text-slate-700 dark:text-slate-300 space-y-1">
+                <div>
+                  <strong class="text-amber-800 dark:text-amber-300">⚠️ Chú ý nhỏ tránh nhầm số khi vào phòng thi:</strong>
+                  Do phải cộng thêm khối lượng nguyên tử <strong>H (= 1)</strong> nên gốc <strong>–CH<sub>3</sub> có <em>M</em> = 12 + 3 = 15</strong> (<em>không phải 12</em>) và gốc <strong>–C<sub>2</sub>H<sub>5</sub> có <em>M</em> = 24 + 5 = 29</strong> (<em>không phải 24</em>). Nếu chỉ nhớ 12 và 24 là sẽ lệch đáp án ngay ở Câu 12 đề cương!
+                </div>
+                <div class="font-semibold text-slate-900 dark:text-white">
+                  Công thức dò nhanh gốc khi thủy phân ester trong NaOH: &nbsp;
+                  <strong>R = <em>M</em><sub>muối RCOONa</sub> − 67</strong> &nbsp;·&nbsp;
+                  <strong>R’ = <em>M</em><sub>alcohol R’OH</sub> − 17</strong>
+                </div>
+              </div>
+            </div>
+
+            <!-- Bảng Acid tạo gốc R-COO- -->
+            <div class="space-y-1.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">2. Bảng Carboxylic acid &amp; tên gốc acid (phần <em>R–COO–</em> của ester)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse min-w-[620px]">
+                  <thead>
+                    <tr class="bg-sky-50 dark:bg-sky-950/50 text-left">
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Công thức acid</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 text-center"><em>M</em><sub>R</sub></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 text-center"><em>M</em><sub>acid</sub></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tên acid (tên thường / thay thế)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tên gốc acid (<em>R–COO–</em>)</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">HCOOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">1</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">46</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">formic acid <span class="text-slate-400">(methanoic acid)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">formate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">15</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">60</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">acetic acid <span class="text-slate-400">(ethanoic acid)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">acetate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>2</sub>H<sub>5</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">29</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">74</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">propionic acid <span class="text-slate-400">(propanoic acid)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">propionate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">43</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">88</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">butyric acid <span class="text-slate-400">(butanoic acid)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">butyrate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>2</sub>=CH–COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">27</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">72</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">acrylic acid <span class="text-slate-400">(propenoic acid)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">acrylate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>2</sub>=C(CH<sub>3</sub>)–COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">41</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">86</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">methacrylic acid <span class="text-slate-400">(tạo PMMA)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">methacrylate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>6</sub>H<sub>5</sub>–COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">77</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">122</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">benzoic acid</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">benzoate</td>
+                    </tr>
+                    <tr class="bg-slate-50/70 dark:bg-slate-950/40">
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>15</sub>H<sub>31</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">211</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">256</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">palmitic acid <span class="text-slate-400">(acid béo no)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">palmitate</td>
+                    </tr>
+                    <tr class="bg-slate-50/70 dark:bg-slate-950/40">
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>17</sub>H<sub>35</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">239</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">284</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">stearic acid <span class="text-slate-400">(acid béo no)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">stearate</td>
+                    </tr>
+                    <tr class="bg-slate-50/70 dark:bg-slate-950/40">
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>17</sub>H<sub>33</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">237</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">282</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">oleic acid <span class="text-slate-400">(1 nối đôi C=C)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">oleate</td>
+                    </tr>
+                    <tr class="bg-slate-50/70 dark:bg-slate-950/40">
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>17</sub>H<sub>31</sub>COOH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">235</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">280</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">linoleic acid <span class="text-slate-400">(2 nối đôi C=C)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-sky-700 dark:text-sky-300">linoleate</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Bảng Alcohol tạo gốc R' -->
+            <div class="space-y-1.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">3. Bảng Alcohol &amp; tên gốc hydrocarbon (phần <em>–R’</em> của ester)</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse min-w-[640px]">
+                  <thead>
+                    <tr class="bg-indigo-50 dark:bg-indigo-950/50 text-left">
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Công thức alcohol</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 text-center"><em>M</em><sub>R’</sub></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700 text-center"><em>M</em><sub>R’OH</sub></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tên alcohol (gốc – chức / thay thế)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Tên gốc R’ (trong ester)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">Lưu ý hay gặp</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">15</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">32</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">methyl alcohol <span class="text-slate-400">(methanol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">methyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">M nhỏ nhất</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>2</sub>H<sub>5</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">29</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">46</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">ethyl alcohol <span class="text-slate-400">(ethanol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">ethyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Ester ethyl acetate</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">43</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">60</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">propyl alcohol <span class="text-slate-400">(propan-1-ol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">propyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Mạch thẳng</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>CH(OH)CH<sub>3</sub></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">43</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">60</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">isopropyl alcohol <span class="text-slate-400">(propan-2-ol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">isopropyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Mạch nhánh (CH<sub>3</sub>)<sub>2</sub>CH–</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">(CH<sub>3</sub>)<sub>2</sub>CHCH<sub>2</sub>CH<sub>2</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">71</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">88</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">isoamyl alcohol <span class="text-slate-400">(3-methylbutan-1-ol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">isoamyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Ghép acetate: mùi chuối chín</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>2</sub>=CH–CH<sub>2</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">41</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">58</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">allyl alcohol <span class="text-slate-400">(prop-2-en-1-ol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">allyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Có liên kết đôi C=C</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 italic text-slate-500">(không bền)</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">27</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">—</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-500">tạo từ acetylene / alkyne</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">vinyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Thủy phân ra aldehyde (CH<sub>3</sub>CHO)</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>6</sub>H<sub>5</sub>CH<sub>2</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">91</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">108</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">benzyl alcohol <span class="text-slate-400">(phenylmethanol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">benzyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Ghép acetate: mùi hoa nhài</td>
+                    </tr>
+                    <tr>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>6</sub>H<sub>5</sub>OH</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">77</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">94</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">phenol <span class="text-slate-400">(không phải alcohol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">phenyl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">+ NaOH tạo 2 muối + H<sub>2</sub>O</td>
+                    </tr>
+                    <tr class="bg-slate-50/70 dark:bg-slate-950/40">
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>3</sub>H<sub>5</sub>(OH)<sub>3</sub></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">41</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">92</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700">glycerol <span class="text-slate-400">(propane-1,2,3-triol)</span></td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold text-indigo-700 dark:text-indigo-300">glyceryl</td>
+                      <td class="p-2 border border-slate-200 dark:border-slate-700 text-[11.5px]">Gốc 3 chức của chất béo</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+              <div class="p-2.5 rounded-xl bg-teal-50/70 dark:bg-teal-950/35 border border-teal-200/80 dark:border-teal-800/70 text-xs">
+                <strong>🔗 Quy tắc ghép tên Ester:</strong>
+                <strong>[Tên gốc R’ từ alcohol] + [tên gốc acid đuôi -ate]</strong>.
+                Ví dụ: <code>CH<sub>3</sub>COO–CH<sub>2</sub>C<sub>6</sub>H<sub>5</sub></code> → <strong>benzyl acetate</strong> (hoa nhài);
+                <code>HCOO–C<sub>2</sub>H<sub>5</sub></code> → <strong>ethyl formate</strong>;
+                <code>C<sub>2</sub>H<sub>5</sub>COO–CH<sub>3</sub></code> → <strong>methyl propionate</strong>.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== DẠNG 3 (BÀI 3) ==================== -->
+        <article id="dang-3" class="scroll-mt-24 print-break rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 sm:px-5 py-3 bg-gradient-to-r from-purple-600 to-fuchsia-600 text-white">
+            <div class="text-[11px] font-mono opacity-90">DẠNG 3 · VÍ DỤ BÀI 3 TRONG VỞ</div>
+            <div class="font-extrabold text-sm sm:text-base">Amine no, đơn chức, mạch hở từ %<em>m</em> + Phản ứng với HCl</div>
+          </div>
+          <div class="p-4 sm:p-5 space-y-4 text-xs sm:text-sm chem">
+            <!-- Kiến thức gốc & Công thức phân số %m -->
+            <div class="p-3.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/70 space-y-2.5">
+              <h4 class="font-bold text-purple-800 dark:text-purple-300">1. Công thức tổng quát &amp; phần trăm khối lượng</h4>
+              <p class="text-slate-700 dark:text-slate-300">
+                Amine no, đơn chức, mạch hở: <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em>+3</sub>N</strong> (<em>n</em> ≥ 1) &nbsp;·&nbsp;
+                Phân tử khối: <strong><em>M</em> = 12<em>n</em> + (2<em>n</em> + 3) + 14 = 14<em>n</em> + 17</strong>.
+              </p>
+              <div class="eq-box bg-white dark:bg-slate-900 border border-purple-200/80 dark:border-purple-800/70 font-semibold text-slate-900 dark:text-white gap-x-5">
+                <span>%<em>m</em><sub>C</sub> = ${frac('12<em>n</em>', '14<em>n</em> + 17')} × 100%</span>
+                <span>%<em>m</em><sub>H</sub> = ${frac('2<em>n</em> + 3', '14<em>n</em> + 17')} × 100%</span>
+                <span>%<em>m</em><sub>N</sub> = ${frac('14', '14<em>n</em> + 17')} × 100%</span>
+              </div>
+              <div class="text-xs text-slate-700 dark:text-slate-300">
+                <strong>🧮 Mẹo bấm Casio <code>SOLVE</code>:</strong> Nhập ${frac('12<em>x</em>', '14<em>x</em> + 17')} × 100
+                <span class="keycap keycap-alpha">ALPHA</span><span class="keycap">CALC</span> 61.02 →
+                <span class="keycap keycap-shift">SHIFT</span><span class="keycap">CALC</span><span class="keycap">1</span><span class="keycap keycap-eq">=</span> → <strong><em>x</em> ≈ 3,0005 ⇒ <em>n</em> = 3</strong>.
+              </div>
+            </div>
+
+            <!-- Bảng nhận diện nhanh 4 amine -->
+            <div class="space-y-1.5">
+              <div class="font-bold text-slate-800 dark:text-slate-100">2. Bảng nhận diện nhanh 4 amine đầu dãy</div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-xs sm:text-sm border-collapse text-center">
+                  <thead>
+                    <tr class="bg-purple-50 dark:bg-purple-950/50">
+                      <th class="p-2 border border-slate-200 dark:border-slate-700"><em>n</em></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">CTPT</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700"><em>M</em> (g/mol)</th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">%<em>m</em><sub>C</sub></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">%<em>m</em><sub>H</sub></th>
+                      <th class="p-2 border border-slate-200 dark:border-slate-700">%<em>m</em><sub>N</sub></th>
+                    </tr>
+                  </thead>
+                  <tbody class="font-mono">
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700">1</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-sans font-bold">CH<sub>5</sub>N</td><td class="p-2 border border-slate-200 dark:border-slate-700">31</td><td class="p-2 border border-slate-200 dark:border-slate-700">38,71%</td><td class="p-2 border border-slate-200 dark:border-slate-700">16,13%</td><td class="p-2 border border-slate-200 dark:border-slate-700">45,16%</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700">2</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-sans font-bold">C<sub>2</sub>H<sub>7</sub>N</td><td class="p-2 border border-slate-200 dark:border-slate-700">45</td><td class="p-2 border border-slate-200 dark:border-slate-700">53,33%</td><td class="p-2 border border-slate-200 dark:border-slate-700">15,56%</td><td class="p-2 border border-slate-200 dark:border-slate-700">31,11%</td></tr>
+                    <tr class="bg-purple-50/60 dark:bg-purple-950/25 font-bold"><td class="p-2 border border-slate-200 dark:border-slate-700">3</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-sans">C<sub>3</sub>H<sub>9</sub>N</td><td class="p-2 border border-slate-200 dark:border-slate-700">59</td><td class="p-2 border border-slate-200 dark:border-slate-700 text-purple-700 dark:text-purple-300">61,02%</td><td class="p-2 border border-slate-200 dark:border-slate-700">15,25%</td><td class="p-2 border border-slate-200 dark:border-slate-700">23,73%</td></tr>
+                    <tr><td class="p-2 border border-slate-200 dark:border-slate-700">4</td><td class="p-2 border border-slate-200 dark:border-slate-700 font-sans font-bold">C<sub>4</sub>H<sub>11</sub>N</td><td class="p-2 border border-slate-200 dark:border-slate-700">73</td><td class="p-2 border border-slate-200 dark:border-slate-700">65,75%</td><td class="p-2 border border-slate-200 dark:border-slate-700">15,07%</td><td class="p-2 border border-slate-200 dark:border-slate-700">19,18%</td></tr>
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Ví dụ giải mẫu Bài 3 -->
+            <div class="rounded-xl border-2 border-purple-200 dark:border-purple-800/70 overflow-hidden">
+              <div class="px-3.5 py-2.5 bg-purple-50 dark:bg-purple-950/50 border-b border-purple-200 dark:border-purple-800/70">
+                <span class="font-extrabold text-purple-800 dark:text-purple-300">Ví dụ minh họa (Bài 3):</span>
+                <span class="text-slate-800 dark:text-slate-100"> Amine X no, đơn chức, mạch hở có %<em>m</em><sub>C</sub> = 61,02%.</span>
+                <div class="pl-1 mt-0.5 text-slate-700 dark:text-slate-300">
+                  <strong>a)</strong> Xác định CTPT của X. &nbsp;·&nbsp;
+                  <strong>b)</strong> Cho 5,9 g X (bậc 1) tác dụng vừa đủ với dung dịch HCl. Tính khối lượng muối thu được.
+                </div>
+              </div>
+              <div class="p-3.5 sm:p-4 space-y-3 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-300">
+                <div class="font-bold text-slate-900 dark:text-white underline underline-offset-4 decoration-purple-500">Lời giải chi tiết</div>
+
+                <div class="space-y-2">
+                  <div><strong>a) Xác định CTPT của X:</strong></div>
+                  <p class="pl-3">Đặt công thức tổng quát của X là <strong>C<sub><em>n</em></sub>H<sub>2<em>n</em>+3</sub>N</strong> (<em>n</em> ≥ 1), có <em>M</em><sub>X</sub> = 14<em>n</em> + 17.</p>
+                  <div class="eq-box bg-purple-50/70 dark:bg-purple-950/35 border border-purple-200/80 dark:border-purple-800/70 font-semibold text-slate-900 dark:text-white">
+                    <span>%<em>m</em><sub>C</sub> = ${frac('12<em>n</em>', '14<em>n</em> + 17')} × 100% = 61,02%</span>
+                    <span>⇔</span>
+                    <span>${frac('12<em>n</em>', '14<em>n</em> + 17')} = ${frac('61,02', '100')} = 0,6102</span>
+                  </div>
+                  <div class="eq-box bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-semibold text-slate-900 dark:text-white">
+                    <span>⇔ 12<em>n</em> = 0,6102 × (14<em>n</em> + 17)</span>
+                    <span>⇔ 3,4572<em>n</em> = 10,3734</span>
+                    <span>⇒ <em>n</em> = ${frac('10,3734', '3,4572')} ≈ <strong class="text-purple-700 dark:text-purple-300 text-base">3</strong></span>
+                  </div>
+                  <p class="pl-3">⇒ Vậy CTPT của X là <strong class="text-purple-700 dark:text-purple-300">C<sub>3</sub>H<sub>9</sub>N</strong> (<em>M</em><sub>X</sub> = 14 × 3 + 17 = 59 g/mol).</p>
+                </div>
+
+                <div class="space-y-2 pt-2 border-t border-slate-100 dark:border-slate-800">
+                  <div><strong>b) Tính khối lượng muối thu được:</strong></div>
+                  <p class="pl-3 text-xs sm:text-sm">
+                    Ứng với C<sub>3</sub>H<sub>9</sub>N có 2 đồng phân amine bậc 1 là CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>NH<sub>2</sub> (<em>propan-1-amine</em>) và CH<sub>3</sub>CH(NH<sub>2</sub>)CH<sub>3</sub> (<em>propan-2-amine</em>); viết gọn là <strong>C<sub>3</sub>H<sub>7</sub>NH<sub>2</sub></strong> (cả hai đều cho cùng kết quả).
+                  </p>
+                  <div class="eq-box bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-semibold text-slate-900 dark:text-white">
+                    <span>C<sub>3</sub>H<sub>7</sub>NH<sub>2</sub> + HCl</span>
+                    ${rxnArrow('')}
+                    <span>C<sub>3</sub>H<sub>7</sub>NH<sub>3</sub>Cl</span>
+                  </div>
+                  <div class="eq-box bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-semibold text-slate-900 dark:text-white">
+                    <span><em>n</em><sub>X</sub> = ${frac('<em>m</em><sub>X</sub>', '<em>M</em><sub>X</sub>')} = ${frac('5,9', '59')} = 0,1 mol</span>
+                    <span>⇒</span>
+                    <span><em>n</em><sub>HCl</sub> = <em>n</em><sub>muối</sub> = 0,1 mol</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5">
+                    <div class="p-3 rounded-xl bg-teal-50/70 dark:bg-teal-950/35 border border-teal-200/80 dark:border-teal-800/70 space-y-1">
+                      <div class="font-bold text-teal-800 dark:text-teal-300">Cách 1 · Bảo toàn khối lượng (Khuyên dùng)</div>
+                      <div class="font-semibold text-slate-900 dark:text-white">
+                        <em>m</em><sub>muối</sub> = <em>m</em><sub>amine</sub> + <em>m</em><sub>HCl</sub><br />
+                        = 5,9 + 0,1 × 36,5 = 5,9 + 3,65 = <strong class="text-teal-700 dark:text-teal-300 text-base">9,55 g</strong>
+                      </div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-purple-50/70 dark:bg-purple-950/35 border border-purple-200/80 dark:border-purple-800/70 space-y-1">
+                      <div class="font-bold text-purple-800 dark:text-purple-300">Cách 2 · Tính trực tiếp (nhớ cộng N = 14!)</div>
+                      <div class="font-semibold text-slate-900 dark:text-white">
+                        <em>m</em><sub>muối</sub> = 0,1 × (12×3 + 1×10 + <strong>14</strong> + 35,5)<br />
+                        = 0,1 × 95,5 = <strong class="text-purple-700 dark:text-purple-300 text-base">9,55 g</strong>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="p-2.5 rounded-xl bg-amber-50/80 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-800/70 text-xs">
+                    <strong class="text-amber-800 dark:text-amber-300">⚠️ Lưu ý tránh mất điểm:</strong>
+                    Nếu cộng thiếu nguyên tử <strong>N = 14</strong> sẽ ra nhầm 8,15 g! Dùng công thức thần tốc <strong><em>m</em><sub>muối</sub> = <em>m</em><sub>amine</sub> + <em>n</em><sub>amine</sub> × 36,5</strong> sẽ không bao giờ bị sót.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== BẢNG DANH PHÁP AMINE ==================== -->
+        <article id="bang-ten-amine" class="scroll-mt-24 print-break rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 overflow-hidden shadow-sm">
+          <div class="px-4 sm:px-5 py-3 bg-gradient-to-r from-fuchsia-600 to-purple-600 text-white">
+            <div class="text-[11px] font-mono opacity-90">BỔ SUNG CHO DẠNG 3 · DANH PHÁP AMINE (SGK MỚI GDPT 2018)</div>
+            <div class="font-extrabold text-sm sm:text-base">Bảng hợp chất Amine: Bậc, Tên gốc – chức, Tên thay thế &amp; Tên thường</div>
+          </div>
+          <div class="p-4 sm:p-5 space-y-3 text-xs sm:text-sm chem">
+            <div class="overflow-x-auto">
+              <table class="w-full text-xs sm:text-sm border-collapse min-w-[680px]">
+                <thead>
+                  <tr class="bg-fuchsia-50 dark:bg-fuchsia-950/50 text-left">
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Hợp chất (CTCT / CTPT)</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700 text-center">Bậc</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Tên gốc – chức</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Tên thay thế</th>
+                    <th class="p-2 border border-slate-200 dark:border-slate-700">Tên thường</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>–NH<sub>2</sub> <span class="text-slate-400 font-normal">(CH<sub>5</sub>N, M=31)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">methylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">methanamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>–CH<sub>2</sub>–NH<sub>2</sub> <span class="text-slate-400 font-normal">(C<sub>2</sub>H<sub>7</sub>N, M=45)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">ethylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">ethanamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>–NH–CH<sub>3</sub> <span class="text-slate-400 font-normal">(C<sub>2</sub>H<sub>7</sub>N, M=45)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">II</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">dimethylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700"><em>N</em>-methylmethanamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>CH<sub>2</sub>CH<sub>2</sub>–NH<sub>2</sub> <span class="text-slate-400 font-normal">(C<sub>3</sub>H<sub>9</sub>N, M=59)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">propylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">propan-1-amine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>–CH(NH<sub>2</sub>)–CH<sub>3</sub> <span class="text-slate-400 font-normal">(C<sub>3</sub>H<sub>9</sub>N, M=59)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">isopropylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">propan-2-amine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>–NH–CH<sub>2</sub>CH<sub>3</sub> <span class="text-slate-400 font-normal">(C<sub>3</sub>H<sub>9</sub>N, M=59)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">II</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">ethylmethylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700"><em>N</em>-methylethanamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">(CH<sub>3</sub>)<sub>3</sub>N <span class="text-slate-400 font-normal">(C<sub>3</sub>H<sub>9</sub>N, M=59)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">III</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">trimethylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700"><em>N</em>,<em>N</em>-dimethylmethanamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">CH<sub>3</sub>[CH<sub>2</sub>]<sub>3</sub>–NH<sub>2</sub> <span class="text-slate-400 font-normal">(C<sub>4</sub>H<sub>11</sub>N, M=73)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">butylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">butan-1-amine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">—</td>
+                  </tr>
+                  <tr class="bg-purple-50/70 dark:bg-purple-950/30">
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">C<sub>6</sub>H<sub>5</sub>–NH<sub>2</sub> <span class="text-slate-400 font-normal">(C<sub>6</sub>H<sub>7</sub>N, M=93)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">phenylamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">benzenamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-extrabold text-fuchsia-700 dark:text-fuchsia-300">aniline</td>
+                  </tr>
+                  <tr>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 font-bold">H<sub>2</sub>N–[CH<sub>2</sub>]<sub>6</sub>–NH<sub>2</sub> <span class="text-slate-400 font-normal">(C<sub>6</sub>H<sub>16</sub>N<sub>2</sub>, M=116)</span></td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-center font-mono">I (2 chức)</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">hexamethylenediamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700">hexane-1,6-diamine</td>
+                    <td class="p-2 border border-slate-200 dark:border-slate-700 text-slate-400">— <span class="text-[11px]">(làm nylon-6,6)</span></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-xs">
+              <div class="p-2.5 rounded-xl bg-fuchsia-50/70 dark:bg-fuchsia-950/30 border border-fuchsia-200/80 dark:border-fuchsia-800/70">
+                <strong>Tên gốc – chức:</strong> Tên gốc hydrocarbon (xếp theo thứ tự chữ cái Anh, vd: <em>ethyl</em> trước <em>methyl</em>) + <strong>amine</strong>.
+              </div>
+              <div class="p-2.5 rounded-xl bg-purple-50/70 dark:bg-purple-950/30 border border-purple-200/80 dark:border-purple-800/70">
+                <strong>Tên thay thế:</strong> Tên alkane mạch chính (bỏ <em>e</em>) + vị trí + <strong>amine</strong>. Bậc II thêm <em>N-</em>, bậc III thêm <em>N,N-</em>. Đa số alkylamine không có tên thường riêng; riêng C<sub>6</sub>H<sub>5</sub>NH<sub>2</sub> bắt buộc nhớ tên thường <strong>aniline</strong>.
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- ==================== BÀI TẬP TỰ LUYỆN NHANH ==================== -->
+        <article id="tu-luyen-3-dang" class="scroll-mt-24 print-break rounded-2xl bg-white dark:bg-slate-900 border border-amber-300/80 dark:border-amber-800/70 p-4 sm:p-5 shadow-sm space-y-3 chem text-xs sm:text-sm">
+          <h4 class="font-extrabold text-sm sm:text-base text-amber-800 dark:text-amber-300">🎯 Bài tập tự luyện nhanh (bấm để xem lời giải &amp; đối chiếu)</h4>
+          <div class="space-y-2.5">
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div><strong>Bài 1 (Dạng 1):</strong> Đốt cháy hoàn toàn 0,2 mol ester X thu được 0,8 mol CO<sub>2</sub> và 0,8 mol H<sub>2</sub>O. Tìm CTPT của X và cho biết X có bao nhiêu đồng phân ester?</div>
+              <details class="text-xs text-teal-700 dark:text-teal-300">
+                <summary class="cursor-pointer font-bold select-none">Xem lời giải &amp; đáp số</summary>
+                <div class="pt-1.5 text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-1.5">
+                  <span><em>n</em><sub>CO<sub>2</sub></sub> = <em>n</em><sub>H<sub>2</sub>O</sub> ⇒ C<sub><em>n</em></sub>H<sub>2<em>n</em></sub>O<sub>2</sub>;</span>
+                  <span><em>n</em> = ${frac('0,8', '0,2')} = 4</span>
+                  <span>⇒ <strong>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></strong>, có 2<sup>4−2</sup> = <strong>4 đồng phân</strong>.</span>
+                </div>
+              </details>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div><strong>Bài 2 (Dạng 2):</strong> Ester Y no, đơn chức, mạch hở có <em>M</em> = 88 g/mol. Tìm CTPT của Y. Nếu khi thủy phân Y trong NaOH thu được CH<sub>3</sub>OH thì CTCT và tên gọi của Y là gì?</div>
+              <details class="text-xs text-sky-700 dark:text-sky-300">
+                <summary class="cursor-pointer font-bold select-none">Xem lời giải &amp; đáp số</summary>
+                <div class="pt-1.5 text-slate-700 dark:text-slate-300 flex flex-wrap items-center gap-1.5">
+                  <span><em>n</em> = ${frac('88 − 32', '14')} = ${frac('56', '14')} = 4 ⇒ <strong>C<sub>4</sub>H<sub>8</sub>O<sub>2</sub></strong>.</span>
+                  <span>Thu được CH<sub>3</sub>OH ⇒ gốc R’ là –CH<sub>3</sub> ⇒ <strong>C<sub>2</sub>H<sub>5</sub>COOCH<sub>3</sub></strong> (<strong>methyl propionate</strong>).</span>
+                </div>
+              </details>
+            </div>
+            <div class="p-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-1.5">
+              <div><strong>Bài 3 (Dạng 3):</strong> Amine Z no, đơn chức, mạch hở có %<em>m</em><sub>H</sub> = 15,56%. <strong>a)</strong> Xác định CTPT của Z. <strong>b)</strong> Cho 9 g Z tác dụng vừa đủ với dung dịch HCl, tính khối lượng muối thu được.</div>
+              <details class="text-xs text-purple-700 dark:text-purple-300">
+                <summary class="cursor-pointer font-bold select-none">Xem lời giải &amp; đáp số</summary>
+                <div class="pt-1.5 text-slate-700 dark:text-slate-300 space-y-1">
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span><strong>a)</strong> ${frac('2<em>n</em> + 3', '14<em>n</em> + 17')} × 100% = 15,56% ⇒ <em>n</em> = 2 ⇒ <strong>C<sub>2</sub>H<sub>7</sub>N</strong> (<em>M</em> = 45).</span>
+                  </div>
+                  <div class="flex flex-wrap items-center gap-1.5">
+                    <span><strong>b)</strong> <em>n</em><sub>Z</sub> = ${frac('9', '45')} = 0,2 mol ⇒ <em>m</em><sub>muối</sub> = 9 + 0,2 × 36,5 = <strong>16,3 g</strong>.</span>
+                  </div>
+                </div>
+              </details>
+            </div>
+          </div>
+        </article>
+      `;
     }
 
     function initCalculators() {
